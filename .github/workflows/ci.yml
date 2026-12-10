@@ -1,0 +1,25 @@
+# 시험용 CI — 저장소 루트에 ci-fail.flag 파일이 있으면 빨강, 없으면 초록.
+# 실제 프로젝트의 CI(검사 단일출처 호출) 자리를 대신하는 가장 작은 꼴이다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: 깃발 파일 검사
+        shell: bash
+        run: |
+          if [ -e ci-fail.flag ]; then
+            echo "ci-fail.flag 있음 → 빨강"
+            exit 1
+          fi
+          echo "초록"
